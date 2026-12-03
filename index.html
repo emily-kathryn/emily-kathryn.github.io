@@ -32,7 +32,8 @@
           <p class="affiliation">California Baptist University · B.S. expected May 2027</p>
           <p class="intro">I study how machine learning behaves when scientific data change, with current projects in underwater debris detection and research literature.</p>
           <div class="actions">
-            <a class="button" href="#projects">View projects</a>
+            <a class="button" href="#research">Explore my research</a>
+            <a href="#projects">View projects</a>
             <a href="mailto:Emily.ehrenberg@outlook.com">Email me <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -50,19 +51,19 @@
           <p class="label">CBU AI &amp; Machine Learning Lab</p>
           <h3>Mapping scientific literature</h3>
           <p>I’m studying whether the shape of paper embeddings can help people explore research expertise. The analysis covers 3,110 eligible papers and 1,000 researchers.</p>
-          <a class="button" href="research/tda.html">Read the TDA research page <span aria-hidden="true">↗</span></a>
+          <a class="button" href="research/tda.html">Explore the interactive Mapper <span aria-hidden="true">↗</span></a>
           <details class="inline-details">
             <summary>What the topology results show</summary>
             <p>Mapper gives a way to inspect overlapping groups. Persistent homology found no robust loops across the tested distance choices, so I’m treating those results as a limit on what the current data support.</p>
           </details>
         </div>
         <figure class="tda-visual">
-          <a class="mapper-preview" href="research/tda.html" aria-label="Open the TDA research page">
+          <a class="mapper-preview" href="research/tda.html" aria-label="Open the interactive Mapper graph">
             <img src="assets/mapper-overlap.png" width="960" height="540" alt="PCA Mapper graph. Links are filtered by the number of papers shared between clusters, from 173 links at one shared paper to 16 at eighty." loading="lazy">
             <video class="mapper-animation" src="assets/mapper-overlap.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
           </a>
           <figcaption>
-            <span>PCA Mapper · Select the graph to open the research page</span>
+            <span>PCA Mapper · Select the preview to explore the graph</span>
             <button class="tda-toggle" type="button" hidden>Play PCA Mapper animation</button>
           </figcaption>
         </figure>
@@ -82,7 +83,7 @@
         <div class="project-grid">
           <article class="project-card">
             <figure>
-              <a class="project-media detection-preview" data-motion href="assets/marine-debris-detection.png" aria-label="Compare the original and annotated underwater frames">
+              <a class="project-media detection-preview" data-motion href="research/marine-debris.html" aria-label="Open the marine debris gallery and results">
                 <img src="assets/debris-detection-closeup.jpg" width="920" height="518" alt="A YOLO11n bounding box marks suspected debris in an underwater frame" loading="lazy">
                 <img class="original-frame" src="assets/debris-original-closeup.jpg" width="920" height="518" alt="" loading="lazy">
               </a>
@@ -91,9 +92,9 @@
             <div class="card-copy">
               <p class="label">Machine learning project</p>
               <h3>Underwater debris detection</h3>
-              <p>I tested how YOLO11n debris detection changes across underwater datasets, including J-Litter and SeaClear sites.</p>
+              <p>I tested whether a debris detector trained on J-Litter could handle two SeaClear sites. Its score fell by about 36 percentage points at both sites.</p>
               <div class="links">
-                <a class="button" href="research/marine-debris.html">Open research page <span aria-hidden="true">↗</span></a>
+                <a class="button" href="research/marine-debris.html">Explore the image gallery and results <span aria-hidden="true">↗</span></a>
                 <a href="assets/marine-debris-detection.png">Compare frames <span aria-hidden="true">↗</span></a>
                 <a href="https://github.com/emily-kathryn/marine-debris-robustness" aria-label="Underwater debris detection on GitHub">GitHub <span aria-hidden="true">↗</span></a>
               </div>
