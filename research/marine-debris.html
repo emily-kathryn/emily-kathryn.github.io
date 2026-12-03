@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evaluating whether underwater debris detection carries across sites and datasets.">
+  <meta name="theme-color" content="#122e36">
+  <title>Underwater debris detection | Emily Ehrenberg</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Emily Ehrenberg</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="research-page wrap marine-page">
+    <p class="label">Machine learning · marine data</p>
+    <h1>Underwater debris detection</h1>
+    <p class="page-lede">A detector can score well on one dataset and still miss debris in a different underwater setting. I evaluated YOLO11n on J-Litter and SeaClear imagery to measure that gap.</p>
+
+    <section class="performance" aria-labelledby="results-title">
+      <div class="section-head">
+        <p class="label">Current evaluation</p>
+        <h2 id="results-title">Performance changes by site</h2>
+        <p>mAP50–95, percentage points</p>
+      </div>
+      <div class="score-table" role="table" aria-label="YOLO11n detection performance by evaluation set">
+        <div class="score-row score-head" role="row"><span role="columnheader">Evaluation set</span><span role="columnheader">mAP50–95</span><span role="columnheader">Difference from J-Litter</span></div>
+        <div class="score-row" role="row"><span role="cell">J-Litter test</span><strong role="cell">43.30%</strong><span role="cell">Reference</span></div>
+        <div class="score-row" role="row"><span role="cell">SeaClear · Lokrum</span><strong role="cell">6.78%</strong><span role="cell">−36.52 points</span></div>
+        <div class="score-row" role="row"><span role="cell">SeaClear · Marseille</span><strong role="cell">7.10%</strong><span role="cell">−36.20 points</span></div>
+      </div>
+      <p class="interpretation">The two SeaClear site scores differ by 0.32 points. The much larger gap from J-Litter is consistent with a substantial cross-site generalization problem in these evaluations.</p>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="examples-title">
+      <div class="section-head">
+        <p class="label">Examples</p>
+        <h2 id="examples-title">What the detector sees</h2>
+        <p>Examples from Notebook 07. J-Litter imagery © JAMSTEC.</p>
+      </div>
+      <div class="detection-gallery">
+        <figure class="gallery-main">
+          <a href="../assets/marine-debris-detection.png">
+            <img src="../assets/marine-debris-detection.png" width="1600" height="900" alt="Comparison of underwater frames and YOLO11n detections from J-Litter">
+          </a>
+          <figcaption>Open the full detection comparison.</figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/debris-detection-closeup.jpg"><img src="../assets/debris-detection-closeup.jpg" width="920" height="518" alt="Close view of a YOLO11n box around suspected debris in a J-Litter frame"></a>
+          <figcaption>Model prediction and confidence label.</figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/debris-original-closeup.jpg"><img src="../assets/debris-original-closeup.jpg" width="920" height="518" alt="Matching original crop from the same underwater frame"></a>
+          <figcaption>Matching original frame crop.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <details class="technical-details">
+      <summary>Evaluation, data checks, and limits</summary>
+      <div class="details-content">
+        <p>The reported J-Litter result is test mAP50–95. The SeaClear values are reported separately for Lokrum and Marseille; they show that site matters, but they do not explain which image conditions caused the drop.</p>
+        <p>Dataset checks found 1,120 images in the J-Litter validation cache, including 727 background images, and 3,441 images in the Marseille test cache, including 163 backgrounds. No corrupt images were found in either cache.</p>
+        <p>Training on combined and fine-tuned data did not improve performance on the unseen sites in the experiments completed so far. The scores should be read as results from this project’s evaluation setup, not a claim that one model will perform the same way on all underwater imagery.</p>
+      </div>
+    </details>
+
+    <section class="demo-callout">
+      <div>
+        <p class="label">Demo</p>
+        <h2>Testing images in Gradio</h2>
+        <p>I built a Gradio interface to run the detector on an uploaded image and inspect its output. The recording shows the project demo; the app is not hosted as a public service.</p>
+      </div>
+      <video controls playsinline preload="metadata" poster="../assets/marine-debris-poster.jpg" aria-label="Recording of the marine debris detection Gradio demo">
+        <source src="../assets/marine-debris-demo.mp4" type="video/mp4">
+      </video>
+    </section>
+    <p class="source-credit">Image sources: Notebook 07 examples; J-Litter imagery © JAMSTEC. Detection outputs are shown as model predictions.</p>
+    <p class="page-nav"><a class="button" href="https://github.com/emily-kathryn/marine-debris-robustness">View project repository</a><a href="../index.html#projects">Back to the portfolio</a></p>
+  </main>
+  <footer><div class="wrap footer-grid"><p>Emily Ehrenberg · California Baptist University</p><a href="mailto:Emily.ehrenberg@outlook.com">Email</a></div></footer>
+</body>
+</html>

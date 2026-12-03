@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#122e36">
   <title>Emily Ehrenberg | Undergraduate Research &amp; Projects</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="previews.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +29,7 @@
           <p class="label">Computer science undergraduate</p>
           <h1 id="name">Emily<br>Ehrenberg</h1>
           <p class="affiliation">California Baptist University · B.S. expected May 2027</p>
-          <p class="intro">I’m interested in using machine learning and data visualization to study the natural world, especially in marine science and conservation.</p>
+          <p class="intro">I study how machine learning behaves when scientific data change, with current projects in underwater debris detection and research literature.</p>
           <div class="actions">
             <a class="button" href="#projects">View projects</a>
             <a href="mailto:Emily.ehrenberg@outlook.com">Email me <span aria-hidden="true">↗</span></a>
@@ -49,19 +48,17 @@
         <div class="lab-copy">
           <p class="label">CBU AI &amp; Machine Learning Lab</p>
           <h3>Mapping scientific literature</h3>
-          <p>I built Mapper graphs from embeddings of 3,490 papers and used resampling to test which patterns held across analysis choices. I also used persistent homology to study how groups and loops change across distance scales.</p>
-          <a href="mapper.png">View the full Mapper graph <span aria-hidden="true">↗</span></a>
+          <p>I’m studying whether the shape of paper embeddings can help people explore research expertise. The analysis covers 3,110 eligible papers and 1,000 researchers.</p>
+          <a class="button" href="research/tda.html">Read the TDA research page <span aria-hidden="true">↗</span></a>
+          <details class="inline-details">
+            <summary>What the topology results show</summary>
+            <p>Mapper gives a way to inspect overlapping groups. Persistent homology found no robust loops across the tested distance choices, so I’m treating those results as a limit on what the current data support.</p>
+          </details>
         </div>
-        <figure class="tda-visual">
-          <a class="mapper-preview" href="mapper.png" aria-label="Open the full-size Mapper graph">
-            <img src="assets/mapper-overlap.png" width="960" height="540" alt="PCA Mapper graph. Links are filtered by the number of papers shared between clusters, from 173 links at one shared paper to 16 at eighty." loading="lazy">
-            <video class="mapper-animation" src="assets/mapper-overlap.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
-          </a>
-          <figcaption>
-            <span>PCA Mapper · Links by shared-paper count</span>
-            <button class="tda-toggle" type="button" hidden>Play PCA Mapper animation</button>
-          </figcaption>
-        </figure>
+        <div class="tda-card-callout" aria-label="Mapper research summary">
+          <p>Mapper</p>
+          <span>Paper groups · shared literature · open questions</span>
+        </div>
       </article>
       <article class="brief">
         <h3>History of medicine</h3>
@@ -82,13 +79,14 @@
                 <img src="assets/debris-detection-closeup.jpg" width="920" height="518" alt="A YOLO11n bounding box marks suspected debris in an underwater frame" loading="lazy">
                 <img class="original-frame" src="assets/debris-original-closeup.jpg" width="920" height="518" alt="" loading="lazy">
               </a>
-              <figcaption>YOLO11n detection reveal · J-Litter imagery © JAMSTEC</figcaption>
+              <figcaption>Notebook 07 example · J-Litter imagery © JAMSTEC</figcaption>
             </figure>
             <div class="card-copy">
               <p class="label">Machine learning project</p>
               <h3>Underwater debris detection</h3>
-              <p>I prepared underwater images for classification and tested YOLO11n object detection on J-Litter frames.</p>
+              <p>I tested how YOLO11n debris detection changes across underwater datasets, including J-Litter and SeaClear sites.</p>
               <div class="links">
+                <a class="button" href="research/marine-debris.html">Open research page <span aria-hidden="true">↗</span></a>
                 <a href="assets/marine-debris-detection.png">Compare frames <span aria-hidden="true">↗</span></a>
                 <a href="https://github.com/emily-kathryn/marine-debris-robustness" aria-label="Underwater debris detection on GitHub">GitHub <span aria-hidden="true">↗</span></a>
               </div>
