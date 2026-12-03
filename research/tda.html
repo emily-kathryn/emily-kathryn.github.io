@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#122e36">
   <title>Mapping scientific literature | Emily Ehrenberg</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="research-visuals.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,34 +28,34 @@
 
     <section class="research-feature" aria-labelledby="mapper-heading">
       <div class="feature-copy">
-        <p class="label">The central idea</p>
+        <p class="label">The paper network</p>
         <h2 id="mapper-heading">A map made of overlapping groups</h2>
-        <p>Mapper turns relationships among papers into a network. Each node represents a group of similar papers; a link means two groups share papers. The network is a way to explore structure, not a validated ranking of researchers.</p>
+        <p>Each dot is a group of similar papers. A line means two groups share papers. The full graph shows 61 groups and 173 links.</p>
         <div class="metric-row" aria-label="Dataset summary">
           <div><strong>3,110</strong><span>eligible papers</span></div>
           <div><strong>1,000</strong><span>researchers</span></div>
-          <div><strong>1,024</strong><span>embedding dimensions</span></div>
+          <div><strong>61</strong><span>paper groups</span></div>
         </div>
       </div>
-      <div class="mapper-panel">
-        <div class="mapper-summary">
-          <p class="mapper-word">Mapper</p>
-          <p class="mapper-count"><strong>61</strong> paper groups <span>·</span> <strong>173</strong> shared-paper links</p>
-          <p class="figure-note">The graph is a navigation aid. Its clusters need validation before they can stand in for research expertise.</p>
-        </div>
-      </div>
+      <figure class="research-figure mapper-demo">
+        <video controls playsinline muted preload="none" poster="../assets/mapper-overlap.png" width="960" height="540" aria-label="Mapper animation showing links as the shared-paper threshold increases">
+          <source src="../assets/mapper-overlap.mp4" type="video/mp4">
+          <a href="../assets/mapper-overlap.png">Open the Mapper graph image</a>
+        </video>
+        <figcaption>Play or scrub the graph: as the minimum number of shared papers rises, fewer links remain. <a href="../assets/mapper-overlap.png">Open the still image</a>.</figcaption>
+      </figure>
     </section>
 
     <section class="result-grid" aria-label="What the analysis currently supports">
       <article>
         <p class="label">What Mapper adds</p>
         <h2>Structure to inspect</h2>
-        <p>The paper network had 61 nodes and 173 links. A separate researcher network had one connected component. These counts describe the maps; they do not establish that a cluster represents a coherent specialty.</p>
+        <p>The map makes overlap between groups visible. It does not yet tell us whether those groups match real research specialties.</p>
       </article>
       <article>
         <p class="label">What topology did not show</p>
         <h2>No stable loop pattern</h2>
-        <p>Across the tested distance choices, H1 features were short-lived. The current results do not support a robust loop-based interpretation.</p>
+        <p>I did not find a stable loop pattern across the distance measures I tested.</p>
       </article>
     </section>
 
