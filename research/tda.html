@@ -8,6 +8,8 @@
   <title>Mapping scientific literature | Emily Ehrenberg</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="research-visuals.css">
+  <link rel="stylesheet" href="mapper-explorer.css">
+  <script src="mapper-explorer.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,24 +28,26 @@
     <h1>Mapping scientific literature</h1>
     <p class="page-lede">Can the shape of paper embeddings help people find research expertise? I’m using Mapper and persistent homology to explore that question, and to see where the current analysis falls short.</p>
 
-    <section class="research-feature" aria-labelledby="mapper-heading">
-      <div class="feature-copy">
+    <section class="mapper-explorer" aria-labelledby="mapper-heading">
+      <div class="mapper-intro">
         <p class="label">The paper network</p>
-        <h2 id="mapper-heading">A map made of overlapping groups</h2>
-        <p>Each dot is a group of similar papers. A line means two groups share papers. The full graph shows 61 groups and 173 links.</p>
-        <div class="metric-row" aria-label="Dataset summary">
-          <div><strong>3,110</strong><span>eligible papers</span></div>
-          <div><strong>1,000</strong><span>researchers</span></div>
-          <div><strong>61</strong><span>paper groups</span></div>
-        </div>
+        <h2 id="mapper-heading">Explore the Mapper graph</h2>
+        <p>Select a circle to see how many papers are in that group and which groups it overlaps with. A line means two groups share papers.</p>
       </div>
-      <figure class="research-figure mapper-demo">
-        <video controls playsinline muted preload="none" poster="../assets/mapper-overlap.png" width="960" height="540" aria-label="Mapper animation showing links as the shared-paper threshold increases">
-          <source src="../assets/mapper-overlap.mp4" type="video/mp4">
-          <a href="../assets/mapper-overlap.png">Open the Mapper graph image</a>
-        </video>
-        <figcaption>Play or scrub the graph: as the minimum number of shared papers rises, fewer links remain. <a href="../assets/mapper-overlap.png">Open the still image</a>.</figcaption>
-      </figure>
+      <div class="mapper-workbench">
+        <div>
+          <div class="mapper-canvas" id="mapper-canvas">
+            <img src="../assets/mapper-overlap.png" width="960" height="540" alt="Saved Mapper figure showing overlapping groups of papers">
+          </div>
+          <p class="mapper-caption">61 groups · 173 links. Circle size shows group size. The layout is for readability, not a measure of similarity.</p>
+        </div>
+        <aside class="mapper-inspector" aria-label="Group details" aria-live="polite">
+          <h3 id="mapper-group">Choose a circle</h3>
+          <p id="mapper-counts">You can also focus the graph with Tab, move between groups with the arrow keys, and press Enter to select one.</p>
+          <ul id="mapper-overlaps"></ul>
+          <button type="button" id="mapper-clear" hidden>Clear selection</button>
+        </aside>
+      </div>
     </section>
 
     <section class="result-grid" aria-label="What the analysis currently supports">

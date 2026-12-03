@@ -1,0 +1,24 @@
+.mapper-explorer { background: #e7eee5; border-radius: .65rem; padding: clamp(1rem, 3vw, 2rem); }
+.mapper-intro { margin-bottom: 1rem; }
+.mapper-intro p:last-child { max-width: 66ch; }
+.mapper-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .33fr); gap: clamp(.8rem, 3vw, 1.6rem); align-items: start; }
+.mapper-canvas { border: 1px solid #b5cbc2; border-radius: .5rem; background: #f9fbf6; overflow: hidden; }
+.mapper-canvas img, .mapper-canvas svg { width: 100%; height: auto; display: block; }
+.mapper-edge { stroke: #7ba197; stroke-opacity: .5; stroke-width: 1.8; pointer-events: none; }
+.mapper-node { fill: #397f6a; stroke: white; stroke-width: 2; cursor: pointer; }
+.mapper-node:focus, .mapper-node:hover { outline: none; stroke: #9c481f; stroke-width: 4; }
+.mapper-edge.is-active { stroke: #145f57; stroke-width: 3.2; stroke-opacity: 1; }
+.mapper-node.is-active { fill: #123e37; stroke: #b15d2d; stroke-width: 4; }
+.mapper-node.is-dimmed { opacity: .5; }
+.mapper-edge.is-dimmed { opacity: .15; }
+.mapper-inspector { min-height: 10rem; padding: .9rem 1rem; border-top: 2px solid var(--teal); }
+.mapper-inspector h3 { margin-bottom: .45rem; }
+.mapper-inspector p, .mapper-inspector li, .mapper-caption { font-size: .88rem; color: var(--muted); }
+.mapper-inspector ul { margin: .5rem 0; padding-inline-start: 1.2rem; }
+.mapper-inspector button { margin-top: .3rem; padding: .45rem .65rem; border: 1px solid var(--teal); border-radius: .3rem; color: var(--deep); background: #fffefa; cursor: pointer; font: inherit; }
+.mapper-inspector button:focus-visible { outline: 2px solid #b15d2d; outline-offset: 3px; }
+.mapper-caption { margin-top: .45rem; }
+@media (max-width: 690px) {
+  .mapper-workbench { grid-template-columns: minmax(0, 1fr); }
+  .mapper-inspector { min-height: 0; padding: .75rem .2rem 0; }
+}

@@ -1,0 +1,9 @@
+.site-scenes { margin-block: clamp(1.4rem, 4vw, 2.8rem); }
+.site-scenes .section-head { margin-bottom: .9rem; }
+.site-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.3rem); }
+.site-frames a { display: block; border-radius: .42rem; overflow: hidden; background: #122e36; }
+.site-frames img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; }
+.site-frames figcaption { font-size: .87rem; }
+.site-frames figcaption strong { display: block; font-size: .98rem; color: var(--deep); }
+.site-frames figcaption span { display: block; margin-top: .18rem; }
+@media (max-width: 680px) { .site-frames { grid-template-columns: minmax(0, 1fr); max-width: 33rem; } }

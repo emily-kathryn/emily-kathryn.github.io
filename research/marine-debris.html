@@ -8,6 +8,7 @@
   <title>Underwater debris detection | Emily Ehrenberg</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="research-visuals.css">
+  <link rel="stylesheet" href="site-scenes.css">
   <script src="marine-visuals.js" defer></script>
 </head>
 <body>
@@ -26,6 +27,28 @@
     <p class="label">Machine learning · marine data</p>
     <h1>Underwater debris detection</h1>
     <p class="page-lede">A detector can score well on one dataset and still miss debris in a different underwater setting. I evaluated YOLO11n on J-Litter and SeaClear imagery to measure that gap.</p>
+
+    <section class="site-scenes" aria-labelledby="scenes-title">
+      <div class="section-head">
+        <p class="label">Real frames from both datasets</p>
+        <h2 id="scenes-title">Three underwater settings</h2>
+        <p>These scenes look different before a model sees them. Yellow boxes are dataset annotations, not detections.</p>
+      </div>
+      <div class="site-frames">
+        <figure class="research-figure">
+          <a href="../assets/research/gallery/j-litter-deep-sea.jpg"><img src="../assets/research/gallery/j-litter-deep-sea.jpg" width="1276" height="956" alt="Labeled debris on flat deep-sea sediment, J-Litter"></a>
+          <figcaption><strong>J-Litter · deep sea</strong><span>Pale debris stands out against flat seafloor sediment.</span></figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="../assets/research/gallery/seaclear-lokrum.jpg"><img src="../assets/research/gallery/seaclear-lokrum.jpg" width="1276" height="718" alt="Underwater Lokrum frame with bright sand, seagrass, and a dataset annotation"></a>
+          <figcaption><strong>SeaClear · Lokrum</strong><span>A bright, shallow scene with sand and seagrass.</span></figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="../assets/research/gallery/seaclear-marseille.jpg"><img src="../assets/research/gallery/seaclear-marseille.jpg" width="1276" height="718" alt="Hazy green Marseille frame with a faint annotated object"></a>
+          <figcaption><strong>SeaClear · Marseille</strong><span>Green water makes a faint object harder to see.</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="marine-showcase" aria-labelledby="examples-title">
       <div class="section-head">
@@ -48,10 +71,10 @@
           <figcaption>YOLO11n marked suspected debris with a confidence score of 0.81. This is a model prediction, not a ground-truth label.</figcaption>
         </figure>
         <figure class="research-figure comparison-sheet">
-          <a href="../assets/marine-debris-detection.png">
-            <img src="../assets/marine-debris-detection.png" width="1600" height="900" alt="Two J-Litter examples, each shown as an original frame and a model prediction">
+          <a href="../assets/research/gallery/lokrum-model-example.jpg">
+            <img src="../assets/research/gallery/lokrum-model-example.jpg" width="1134" height="638" alt="Multi-domain model predictions on a Lokrum test frame" loading="lazy">
           </a>
-          <figcaption><a href="../assets/marine-debris-detection.png">Open both examples at full size</a>. Notebook 07 · J-Litter imagery © JAMSTEC.</figcaption>
+          <figcaption><strong>A partial improvement in Lokrum.</strong> On this frame, the multi-domain model found two of three annotated objects and produced three false detections. <a href="../assets/marine-debris-detection.png">See more J-Litter comparisons</a>.</figcaption>
         </figure>
       </div>
     </section>
@@ -99,7 +122,14 @@
         <source src="../assets/marine-debris-demo.mp4" type="video/mp4">
       </video>
     </section>
-    <p class="source-credit">Image sources: Notebook 07 examples; J-Litter imagery © JAMSTEC. Detection outputs are shown as model predictions.</p>
+    <details class="technical-details">
+      <summary>Image credits and licenses</summary>
+      <div class="details-content">
+        <p>Notebook 07 crops from the published datasets. Annotation or prediction overlays are identified above; original watermarks and timestamps are retained.</p>
+        <p><strong>J-Litter:</strong> © JAMSTEC; Takaki Nishio and Ryota Nakajima (2026), <a href="https://doi.org/10.17596/0004172">J-Litter: An Image Dataset for Deep-Sea Plastic and Macrolitter Detection</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. J-Litter image adaptations are shared under the same license for noncommercial academic use.</p>
+        <p><strong>SeaClear:</strong> Antun Đuraš, Athina Ilioudi, Ben J. Wolf, Ivana Palunko and Bart De Schutter (2024), <a href="https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689">Seaclear Marine Debris Detection &amp; Segmentation Dataset</a>, TU Delft / 4TU.ResearchData, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No endorsement by the dataset authors is implied.</p>
+      </div>
+    </details>
     <p class="page-nav"><a class="button" href="https://github.com/emily-kathryn/marine-debris-robustness">View project repository</a><a href="../index.html#projects">Back to the portfolio</a></p>
   </main>
   <footer><div class="wrap footer-grid"><p>Emily Ehrenberg · California Baptist University</p><a href="mailto:Emily.ehrenberg@outlook.com">Email</a></div></footer>
