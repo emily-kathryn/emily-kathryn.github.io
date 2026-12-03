@@ -51,6 +51,7 @@ if ('IntersectionObserver' in window) {
   toggle.hidden = false;
 }
 
+if (document.querySelector('.mapper-animation') && document.querySelector('.tda-toggle')) {
 const mapperVideo = document.querySelector('.mapper-animation');
 const mapperToggle = document.querySelector('.tda-toggle');
 let mapperInView = false;
@@ -94,4 +95,6 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', updateMapper);
   updateMapper();
   mapperToggle.hidden = false;
+}
+
 }
